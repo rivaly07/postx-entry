@@ -436,13 +436,35 @@ function inkBounds(buf: Uint8Array, win: [number, number, number, number], ink: 
   return n ? { x0: mnx, y0: mny, x1: mxx, y1: mxy, n } : null;
 }
 
+/** Mean absolute difference between two frames, sampled on a coarse grid. */
+function frameDelta(a: Uint8Array, b: Uint8Array): number {
+  let sum = 0;
+  let n = 0;
+  for (let y = 40; y < H; y += 60) {
+    for (let x = 40; x < W; x += 60) {
+      const i = (y * W + x) * 3;
+      for (let c = 0; c < 3; c++) sum += Math.abs(a[i + c] - b[i + c]);
+      n += 3;
+    }
+  }
+  return sum / n;
+}
+
 /**
  * The pixels are the last word on whether a frame is clean: every scene frame
  * in the finished file is re-read and its ink must sit inside the margins, and
  * the typed referral code must sit inside its field box. Frames are sampled at
  * each scene's midpoint, plus the exact frame where the code stops typing.
  */
-function verify(final: string, plan: Array<{ name: string; dur: number }>, field: any, code: string, typeStart: number, typeEnd: number) {
+function verify(
+  final: string,
+  plan: Array<{ name: string; dur: number }>,
+  field: any,
+  code: string,
+  typeStart: number,
+  typeEnd: number,
+  cardFile: string,
+) {
   const bad: string[] = [];
   const margin = 64;
   let t = 0;
@@ -486,6 +508,13 @@ function verify(final: string, plan: Array<{ name: string; dur: number }>, field
       if (widths[i] < widths[i - 1]) bad.push(`card: typing does not grow (${widths.join(" -> ")})`);
     }
     seen.push(`card typing widths ${widths.join(" -> ")} px`);
+  }
+
+  // the card must arrive at the cut, play its own animation, and not be re-timed
+  for (const at of [0.1, 1.0, 2.0]) {
+    const d = frameDelta(rawFrame(final, scenesTotal + at), rawFrame(cardFile, at));
+    if (d > 14) bad.push(`card: frame +${at}s does not match the source card (delta ${d.toFixed(1)})`);
+    else seen.push(`card frame +${at}s matches source card (delta ${d.toFixed(1)})`);
   }
 
   const probeOut = execFileSync(FP, [
@@ -554,7 +583,7 @@ function main() {
   execFileSync(
     FF,
     ["-y", "-v", "error", ...stills, "-filter_complex", `${pads};${ins}concat=n=${plan.length}:v=1:a=0[v]`,
-      "-map", "[v]", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+      "-map", "[v]", "-c:v", "libx264", "-crf", "15", "-preset", "medium",
       "-movflags", "+faststart", O("silent.mp4")],
     { stdio: "pipe" },
   );
@@ -567,7 +596,7 @@ function main() {
     FF,
     ["-y", "-v", "error", "-i", O("silent.mp4"), "-i", O("endcard.mp4"),
       "-filter_complex", "[0:v]setsar=1,fps=30[a];[1:v]setsar=1,fps=30[b];[a][b]concat=n=2:v=1:a=0[v]",
-      "-map", "[v]", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
+      "-map", "[v]", "-c:v", "libx264", "-crf", "15", "-preset", "medium",
       "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart", final],
     { stdio: "pipe" },
   );
@@ -575,7 +604,7 @@ function main() {
   const dur = execFileSync(FP, ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", final]).toString().trim();
   console.log(`${final}  ${dur}s`);
 
-  const failures = verify(final, plan, card.field, code, card.typeStart, card.typeEnd);
+  const failures = verify(final, plan, card.field, code, card.typeStart, card.typeEnd, A("card9x16", "makefun-card-9x16.mp4"));
   if (failures) console.log(`verify: ${failures} problem(s) — fix and re-render`);
   else console.log("verify: clean");
 
