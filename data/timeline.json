@@ -1,0 +1,67 @@
+{
+ "slug": "news-image-20261127",
+ "title": "Sum up 27 November's world news in one image",
+ "reward_usd": 100,
+ "places_paid": 50,
+ "top_prize_usd": 20,
+ "entries": 25990,
+ "finished": 23422,
+ "failed": 2369,
+ "deadline": "2026-11-29T00:00:00.000Z",
+ "countdown": [
+  {
+   "second": 9,
+   "entries": 25967,
+   "arrived": 6
+  },
+  {
+   "second": 8,
+   "entries": 25972,
+   "arrived": 5
+  },
+  {
+   "second": 7,
+   "entries": 25976,
+   "arrived": 4
+  },
+  {
+   "second": 6,
+   "entries": 25979,
+   "arrived": 3
+  },
+  {
+   "second": 5,
+   "entries": 25981,
+   "arrived": 2
+  },
+  {
+   "second": 4,
+   "entries": 25982,
+   "arrived": 1
+  },
+  {
+   "second": 3,
+   "entries": 25986,
+   "arrived": 4
+  },
+  {
+   "second": 2,
+   "entries": 25990,
+   "arrived": 4
+  },
+  {
+   "second": 1,
+   "entries": 25990,
+   "arrived": 0
+  }
+ ],
+ "countdown_unit": "min",
+ "last_entry": {
+  "handle": "aaairdropexo",
+  "title": "Friday 27 November 2026",
+  "t_minus": 60.9,
+  "status": "finished"
+ },
+ "final_minute_arrivals": 0,
+ "source": "make.fun /export/news-image-20261127.jsonl"
+}

@@ -1,0 +1,35 @@
+{
+  "brand": { "first": "make", "dot": ".", "last": "fun" },
+  "units": { "label": { "s": "s", "min": "min" }, "word": { "s": "second", "min": "minute" } },
+  "hook": {
+    "entries_word": "entries.",
+    "get_paid": "get paid.",
+    "pool": "${reward} pool"
+  },
+  "setup": {
+    "eyebrow": "the contest",
+    "pool": "pool",
+    "places": "paid places",
+    "places_top": "{n} · top ${top}",
+    "deadline": "deadline"
+  },
+  "tick": {
+    "entries_in": "entries in",
+    "arrived": "arrived that {unit}",
+    "still": "STILL ACCEPTING",
+    "closing": "CLOSING",
+    "foot": "{slug} · tick {i}/{total}"
+  },
+  "lock": {
+    "eyebrow": "the last one in",
+    "before": "before the deadline"
+  },
+  "math": {
+    "eyebrow": "the arithmetic",
+    "finished": "finished",
+    "failed": "failed",
+    "entries": "entries",
+    "final_minute": "FINAL MINUTE · {n} IN",
+    "kicker": "The deadline is not the busiest second. It is the empty one."
+  }
+}

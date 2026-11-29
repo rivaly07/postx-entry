@@ -1,0 +1,7 @@
+# rendered intermediates: the finished cut is tracked, the scene stills are not
+out/scenes/
+out/silent.mp4
+out/endcard.mp4
+output/
+node_modules/
+out/check/
